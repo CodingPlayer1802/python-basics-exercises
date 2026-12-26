@@ -1,0 +1,30 @@
+class Phone:
+
+	def __init__(self, name, battery=100):
+		self.name = name
+		self.battery = battery
+
+	def show(self):
+		print(self.name)
+		print(self.battery)
+
+	def play_game(self):
+		self.battery -= 20
+		if self.battery < 0:
+			self.battery = 0
+			print('Not enough battery.')
+
+	def charge(self, amount):
+		self.battery += amount
+		if self.battery > 100:
+			self.battery = 100
+
+#test
+phone1 = Phone('Ali')
+
+for i in range(6):
+	phone1.play_game()
+phone1.show()
+
+phone1.charge(500)
+phone1.show()
