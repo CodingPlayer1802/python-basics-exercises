@@ -27,14 +27,3 @@ class Account:
 			self.withdraw(amount)
 			other.deposit(amount)
 
-#test
-acc1 = Account('Ali', 100)
-acc2 = Account('Siti', 50)
-
-acc1.transfer(acc2, 30)
-print(acc1)
-print(acc2)
-
-acc1.transfer(acc2, 500)
-print(acc1)
-print(acc2)
