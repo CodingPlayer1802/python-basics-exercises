@@ -1,0 +1,40 @@
+class Account:
+	
+	def __init__(self, owner, balance):
+		self.owner = owner
+		self.balance = balance
+		
+	def show(self):
+		print(self.owner)
+		print(self.balance)
+		
+	def deposit(self, amount):
+		self.balance += amount
+		
+	def withdraw(self, amount):
+		if amount > self.balance:
+			print('Withdraw amount is more than balance.')
+		else:
+			self.balance -= amount
+			
+	def __str__(self):
+		return f'{self.owner}, {self.balance}'
+		
+	def transfer(self, other, amount):
+		if self.balance < amount:
+			print('Not enough money to transfer.')
+		else:
+			self.withdraw(amount)
+			other.deposit(amount)
+
+#test
+acc1 = Account('Ali', 100)
+acc2 = Account('Siti', 50)
+
+acc1.transfer(acc2, 30)
+print(acc1)
+print(acc2)
+
+acc1.transfer(acc2, 500)
+print(acc1)
+print(acc2)
