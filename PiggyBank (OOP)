@@ -1,0 +1,48 @@
+class PiggyBank:
+    
+    def __init__(self, name):
+        self.owner = name
+        self._balance = 0
+        
+    def put_money(self, amount):
+        if amount <= 0:
+            raise ValueError("Can't put negative or 0 money.")
+        self._balance += amount
+        
+    def take_out_money(self, amount):
+        if amount <= 0:
+            raise ValueError("Can't take out negative or 0 money.")
+        self._balance -= amount
+        if amount > self._balance:
+            raise ValueError('Not enough money.')
+    
+    @property
+    def balance(self):
+        return self._balance
+    
+    @property
+    def owner(self):
+        return self._owner
+        
+    @owner.setter
+    def owner(self, new_name):
+        if new_name == "":
+            raise ValueError("Name can't be empty.")
+        else:
+            self._owner = new_name
+            
+    @owner.deleter
+    def owner(self):
+        print("Goodnight.")
+        del self._owner
+
+class BirthdayPiggyBank(PiggyBank):
+    
+    def gift(self):
+        self.put_money(50)
+        
+#test
+kid = BirthdayPiggyBank("Mia")
+kid.gift()
+kid.take_out_money(20)
+print(kid.balance)
